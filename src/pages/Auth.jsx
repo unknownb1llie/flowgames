@@ -8,6 +8,7 @@ const ERRORS = {
   user_already_exists: 'Já existe uma conta com esse e-mail. Tente entrar.',
   weak_password: 'Senha fraca. Use ao menos 8 caracteres.',
   over_request_rate_limit: 'Muitas tentativas. Aguarde um instante e tente de novo.',
+  unavailable: 'Login indisponível neste ambiente.',
 }
 const errorText = (err) => ERRORS[err.code] ?? 'Não foi possível concluir. Tente novamente.'
 

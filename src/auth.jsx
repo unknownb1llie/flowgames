@@ -9,6 +9,10 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    if (!supabase) {
+      setLoading(false)
+      return undefined
+    }
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session)
       setLoading(false)
@@ -17,17 +21,18 @@ export function AuthProvider({ children }) {
     return () => sub.subscription.unsubscribe()
   }, [])
 
+  const unavailable = () => Promise.resolve({ data: { user: null, session: null }, error: { code: 'unavailable', message: 'unavailable' } })
   const value = useMemo(() => ({
     user: session?.user ?? null,
     loading,
-    signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
+    signIn: (email, password) => supabase ? supabase.auth.signInWithPassword({ email, password }) : unavailable(),
     signUp: ({ email, password, name, phone, acceptsPromo }) =>
-      supabase.auth.signUp({
+      supabase ? supabase.auth.signUp({
         email,
         password,
         options: { data: { full_name: name, phone, accepts_promo: acceptsPromo } },
-      }),
-    signOut: () => supabase.auth.signOut(),
+      }) : unavailable(),
+    signOut: () => supabase ? supabase.auth.signOut() : unavailable(),
   }), [session, loading])
 
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>

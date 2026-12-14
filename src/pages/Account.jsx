@@ -11,7 +11,7 @@ export function Account() {
   const [state, setState] = useState({ status: 'loading', orders: [], codes: [] })
 
   useEffect(() => {
-    if (!user) return
+    if (!user || !supabase) return
     let cancelled = false
     ;(async () => {
       const [orders, codes] = await Promise.all([

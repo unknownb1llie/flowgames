@@ -772,6 +772,7 @@ const CHECKOUT_ERRORS = {
   invalid_coupon: 'Cupom inválido.',
   amount_too_high: 'O limite por pedido no Pix é R$ 1.000,00. Divida o carrinho em dois pedidos.',
   invalid_request: 'Confira o WhatsApp informado (com DDD).',
+  unavailable: 'Pagamento indisponível neste ambiente.',
 }
 const inp = { background: 'var(--ink)', border: '1px solid var(--line-strong)', borderRadius: 8, padding: '.85rem 1rem', color: 'var(--text)', fontSize: 15 }
 
