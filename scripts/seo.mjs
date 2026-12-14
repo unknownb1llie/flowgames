@@ -33,7 +33,7 @@ function page({ title, desc, path, jsonLd, bodyHtml, type = 'website', image }) 
     `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
   ].filter(Boolean).join('\n    ')
   html = html.replace('</head>', `    ${head}\n  </head>`)
-  html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`)
+  html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    <noscript>${bodyHtml}</noscript>`)
   return html
 }
 
